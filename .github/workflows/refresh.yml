@@ -1,0 +1,34 @@
+name: Refresh public profile
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 2 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-public-profile
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.repository == 'hujizhou35-cmd/hujizhou35-cmd'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Read the public calendar and published releases
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 -B scripts/activity.py
+      - name: Commit changed activity files only
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- README.md README.zh-CN.md assets/activity/*.svg
+          if ! git diff --cached --quiet; then
+            git diff --cached --check
+            git commit -m "Update public activity and releases"
+            git push
+          fi
