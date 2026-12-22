@@ -28,7 +28,7 @@
 
 <picture>
   <source media="(max-width: 965px)" srcset="assets/activity/en-small.svg">
-  <img src="assets/activity/en.svg" width="100%" alt="Jun 22 – Dec 20, 2026. 378 contributions over 39 days. Longest streak 6 days. 11 projects, 107 stars.">
+  <img src="assets/activity/en.svg" width="100%" alt="Jun 23 – Dec 21, 2026. 378 contributions over 39 days. Longest streak 6 days. 11 projects, 107 stars.">
 </picture>
 
 **Latest releases** &nbsp; [Cohort2Model](https://github.com/hujizhou35-cmd/Cohort2Model/releases/tag/v1.0.0)&nbsp;<sub>Dec&nbsp;13</sub> &nbsp;·&nbsp; [Idea2Stack](https://github.com/hujizhou35-cmd/Idea2Stack/releases/tag/v1.0.0)&nbsp;<sub>Dec&nbsp;12</sub> &nbsp;·&nbsp; [MGA-resource](https://github.com/hujizhou35-cmd/MGA-resource/releases/tag/website-files-v1)&nbsp;<sub>Nov&nbsp;13</sub>
